@@ -204,31 +204,31 @@ const cloud=[], gems=[], lights=[], twigs=[];
 function mote(r,a,y,l){
   cloud.push({x:r*cos(a),z:r*sin(a),y,l,p:rand()*TAU,scatter:rand()});
 }
-for(let tier=0;tier<11;tier++){
-  const u=(tier+1)/11, n=7+tier*2, radius=12+181*u, base=185+320*u;
+for(let tier=0;tier<8;tier++){
+  const u=(tier+1)/8, n=7+tier*3, radius=7+171*u, base=183+326*u;
   for(let j=0;j<n;j++){
-    const p=(j+rand()*.27)*TAU/n+tier*2.4, reach=radius*(.94+rand()*.15), dip=rand()*10;
-    for(let b=0;b<10;b++){
-      const offset=(b-4.5)*.117, len=1-abs(offset)*.24-rand()*.07;
+    const p=(j+rand()*.27)*TAU/n+tier*2.4, reach=radius*(.97+rand()*.075), dip=rand()*6;
+    for(let b=0;b<12;b++){
+      const offset=(b-5.5)*.102, len=1-abs(offset)*.24-rand()*.07;
       for(let k=0;k<40;k++){
-        const v=rand()**.78, a=p+offset*TAU/n*v+.24*(1-v), r=reach*(.36+.69*v*len);
-        const y=base-(1-v)**2*(42+u*31)-pow(v,6)*(12+u*10)+dip+abs(offset)*14;
-        mote(r+rand()*2,a,y+(rand()-.5)*(1+7*(1-v)),(.15+.83*v**3)*(.32+rand()*.96));
+        const v=rand()**.78, a=p+offset*TAU/n*v+.24*(1-v), r=reach*(.21+.86*v*len);
+        const y=base-(1-v)**1.55*(45+u*34)-pow(v,7)*(6+u*7)+dip+abs(offset)*12;
+        mote(r+rand()*2,a,y+(rand()-.5)*(1+7*(1-v)),(.115+.87*v**3)*(.32+rand()*.96));
       }
     }
     twigs.push([reach,p,base+dip]);
-    lights.push([reach*cos(p),reach*sin(p),base-13+dip,rand()*TAU]);
-    if(j%4===1&&tier>0)gems.push([reach*.93*cos(p),reach*.93*sin(p),base+3+dip,rand()]);
+    lights.push([reach*cos(p),reach*sin(p),base-6+dip,rand()*TAU]);
+    if(j%3===1&&tier>0)gems.push([reach*.93*cos(p),reach*.93*sin(p),base+3+dip,rand()]);
   }
 }
 // Slender garlands around the branches and a fine mist inside the silhouette.
 for(let i=0;i<36500;i++){
   const u=sqrt(rand()),a=rand()*TAU;
-  mote((6+174*u)*(.25+rand()*.8),a,181+334*u,.102+rand()*.25);
+  mote((3+153*u)*(.3+rand()*.72),a,181+334*u,.061+rand()*.18);
 }
 for(let i=0;i<13500;i++){
-  const u=rand(),a=TAU*5.5*u,r=(9+191*u)+rand()*4;
-  mote(r,a,185+330*u+sin(a*7)*5+rand()*4,rand()*.58+.15);
+  const u=rand(),a=TAU*5.5*u,r=(4+165*u)+rand()*4;
+  mote(r,a,185+330*u+sin(a*7)*5+rand()*4,rand()*.39+.12);
 }
 
 // Rasterize subpixel points in an additive light buffer, then bloom at two scales.
@@ -248,7 +248,7 @@ function tree(t){
       x=x*cos(spin)+z*sin(spin)+cos(m.p+spin)*r;
       y=y*a+off*(515+sin(m.p)*47*m.scatter);
     }
-    const X=500+x*2,Y=(y+z*.136-130)*2;
+    const X=500+x*2,Y=(y+z*.094-130)*2;
     if(X<0||X>998||Y<0||Y>898)continue;
     const ix=floor(X),iy=floor(Y),dx=X-ix,dy=Y-iy,i=ix+iy*1000;
     const e=m.l*(.89+z*.0032)*(.74+.26*sin(t*3+m.p))*1.72;
@@ -264,7 +264,7 @@ function tree(t){
   ctx.globalAlpha=.86;ctx.drawImage(dots.canvas,-250,130,500,450);
   ctx.globalAlpha=.61;ctx.drawImage(small.canvas,-250,130,500,450);
   ctx.globalAlpha=.45;ctx.drawImage(haze.canvas,-250,130,500,450);
-  glow(0,389,236,build*.27,blush,298);
+  glow(0,389,236,build*.23,blush,298);
   for(let i=0;i<11;i++){
     const y=205+i*31,r=40+i*18;
     glow(0,y,r,build*.093,pearl,65);
@@ -277,21 +277,21 @@ function tree(t){
     for(let j=0;j<3;j++){
       const pts=[];
       for(let k=0;k<=10;k++){
-        const v=k*.1,u=a+.13*(1-v)+j*.031,r=reach*(.67+.435*v-.021*j);
-        pts.push([cos(u)*r,base-8-(1-v)**2*19-v**4*(17+6*sin(p*8+j))+j*1.7+sin(u)*r*.136]);
+        const v=k*.1,u=a+.13*(1-v)+j*.031,r=reach*(.57+.51*v-.021*j);
+        pts.push([cos(u)*r,base-3-(1-v)**1.55*23-v**6*(10+4*sin(p*8+j))+j*1.5+sin(u)*r*.094]);
       }
       path(pts,'#ffe5e5',.77,strength*(.73-j*.17));
       if(j===0)star(...pts[10],4+3*cos(p*3+t),strength*.68);
     }
   }
   for(const [X,Z,Y,p] of lights){
-    const x=X*c+Z*s,z=Z*c-X*s,y=Y+z*.136;
+    const x=X*c+Z*s,z=Z*c-X*s,y=Y+z*.094;
     const a=ease(.45,.99,build)*clamp(.6+z*.005),k=(.5+.5*sin(p*8+t*3))**8;
-    glow(x,y,35,a*(.29+k*.48));glow(x,y,9,a*.59,pearl);
+    glow(x,y,35,a*(.22+k*.39));glow(x,y,9,a*.59,pearl);
     star(x,y,5+18*k,a);
   }
   for(const [X,Z,Y,p] of gems){
-    const x=X*c+Z*s,z=Z*c-X*s,y=Y+z*.136;
+    const x=X*c+Z*s,z=Z*c-X*s,y=Y+z*.094;
     const a=ease(13+p*2,15.6+p*2,t)*ease(-50,18,z);
     if(!a)continue;
     ctx.save();ctx.translate(x,y);ctx.scale(a*.9,a*.9);ctx.globalCompositeOperation='source-over';
@@ -330,6 +330,76 @@ function crown(t){
   glow(0,y,78,u*(.34+pulse*.21));star(0,y,24+15*pulse,u*(1-b*.45));
   glow(0,y,42,exp(-((t-14.1)**2)/.29),pearl);
 }
+// Brush paths follow the centre of the Great Vibes strokes on a 320 x 80 card.
+// Each new path lifts the pen. Use the original glyphs for the finished ink edges.
+const strokes = [
+  'M36 29 C49 26 34 53 24 40 C14 26 49 -2 52 18 Q53 27 41 52 C49 33 65 7 69 20 Q69 32 60 50 C69 34 83 14 88 19 C92 24 69 55 87 55',
+  'M88 42 C103 39 99 26 89 40 C82 53 98 55 104 30 Q106 29 102 35 L109 35 C100 50 105 59 116 30 Q118 29 114 35 L121 35 C113 50 117 58 129 34 C117 54 128 56 139 34 C134 43 132 64 117 65 C109 65 113 56 121 55 C134 52 139 51 143 41',
+  'M157 12 C152 43 187 39 188 23 C189 6 155 10 153 38 C151 58 177 60 185 41',
+  'M201 21 L186 50 Q193 37 202 35 C190 56 202 54 209 30 Q211 29 207 35 L214 35 C205 51 209 56 221 34 Q212 52 221 49 L225 46',
+  'M223 29 L224 28',
+  'M224 47 C225 43 232 28 235 32 C226 29 240 50 228 49 C222 49 222 44 224 44 Q231 57 239 42 L247 25 Q231 55 244 49 L250 40',
+  'M239 32 L249 32',
+  'M254 34 L245 50 Q256 34 261 35 L254 50 Q265 34 270 35 C258 54 268 53 274 41',
+  'M286 35 C281 28 269 45 273 49 Q277 53 286 37 C276 54 286 51 289 45',
+  'M288 46 Q295 28 299 32 C289 29 303 50 292 49 C286 49 286 44 288 44 Q294 57 303 41'
+].map(d=>{
+  const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+  curve.setAttribute('d',d);
+  const length=curve.getTotalLength(), count=Math.ceil(length*2);
+  return {length,points:list(count+1,i=>curve.getPointAtLength(i*length/count))};
+});
+const travel=strokes.reduce((sum,stroke)=>sum+stroke.length+5,0);
+const writing=layer(960,240);
+function greeting(t){
+  const age=t-15.1, duration=4.8;
+  if(age<=0)return;
+  const ink=writing, finished=age>=duration;
+  let remaining=travel*age/duration, tip=null;
+  ink.save();
+  ink.scale(3,3); ink.clearRect(0,0,320,80);
+  if(!finished){
+    ink.lineCap='round';ink.lineJoin='round';ink.lineWidth=6;
+    for(const {points,length} of strokes){
+      if(remaining<=0)break;
+      const last=floor(clamp(remaining/length)*(points.length-1));
+      ink.beginPath();
+      for(let i=0;i<=last;i++)ink.lineTo(points[i].x,points[i].y);
+      ink.stroke();
+      tip=remaining<=length?points[last]:null;
+      remaining-=length+5;
+    }
+    ink.globalCompositeOperation='source-in';
+  }
+  ink.font='48px Wish, cursive';ink.textAlign='center';ink.fillStyle='#ffe1e7';
+  ink.fillText('Merry Christmas',160,50);
+  ctx.save();ctx.translate(-160,587);ctx.globalAlpha=1;
+  ctx.globalCompositeOperation='source-over';
+  ctx.shadowColor='#fc7598';ctx.shadowBlur=6*unit*scale;
+  ctx.drawImage(ink.canvas,0,0,320,80);
+  ctx.globalCompositeOperation='lighter';ctx.shadowBlur=0;
+  if(tip)star(tip.x,tip.y,7,.93);
+  if(finished){
+    // The moving highlight is confined to the lettering, with a softer outer halo.
+    const phase=((age-duration)%3.25)/2.85;
+    const x=-26+phase*374;
+    if(phase<1){
+      const light=ink.createLinearGradient(x-42,0,x+42,0);
+      for(const [stop,a] of [[0,0],[.27,.32],[.5,1],[.73,.32],[1,0]])
+        light.addColorStop(stop,'rgba(255,235,214,'+a+')');
+      ink.globalCompositeOperation='source-in';
+      ink.fillStyle=light;ink.fillRect(0,0,320,80);
+      ctx.shadowColor='#ff9dba';
+      for(const blur of [17,7,3]){
+        ctx.shadowBlur=blur*unit*scale;ctx.drawImage(ink.canvas,0,0,320,80);
+      }
+      ctx.shadowBlur=0;
+      glow(x,42,30,.28*ease(13,32,x)*ease(309,285,x),blush,22);
+    }
+  }
+  ctx.restore();ink.restore();
+}
+
 function render(t){
   ctx.setTransform(unit,0,0,unit,canvas.width/2,0);
   sky(t);fireworks(t);
@@ -339,13 +409,7 @@ function render(t){
   ctx.save();ctx.translate(0,405+130*pull);ctx.scale(3.32-2.32*pull,3.32-2.32*pull);
   glow(0,22,118,.54,blush,22);gift(t);ctx.restore();
   rings(t);coil(t);tree(t);crown(t);
-  if(t>15){
-    ctx.save();ctx.globalCompositeOperation='source-over';
-    ctx.font='48px Wish, cursive';ctx.textAlign='center';ctx.fillStyle='#ffedf1';
-    ctx.shadowColor='#ff8aa9';ctx.shadowBlur=12*unit;
-    const a=ease(15,17.5,t);ctx.globalAlpha=a;ctx.fillText('Merry Christmas',0,649-a*12);
-    ctx.restore();
-  }
+  greeting(t);
   ctx.restore();snow(t);
 }
 
