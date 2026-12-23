@@ -1,2 +1,15 @@
-# aurora-christmas-tree
-A Christmas wish under the northern lights · 雪山、极光与粒子圣诞树
+# 极光圣诞树 · Aurora Christmas Tree
+
+[打开圣诞贺卡](https://liuearthonline.github.io/aurora-christmas-tree/)
+
+玫瑰花海中的礼盒打开后，一束光沿螺旋升起，聚成一棵会旋转的圣诞树。等到树顶的爱心亮起，英文祝福就会浮现。开场约 17 秒，之后雪花、极光与烟花会持续运动。
+
+- 点按夜空可以放烟花。
+- 右上角可打开或关闭八音盒版《平安夜》，默认静音。
+- 右下角可重播开场动画。
+
+## 本地运行
+
+下载并解压仓库，直接用浏览器打开 `index.html`。所有资源随项目提供，无需安装依赖。GitHub Pages 使用 `main` 分支根目录。
+
+`scene.js` 以 Canvas 2D 绘制三维粒子投影，并用 Web Audio 合成音乐。雪山与玫瑰花海背景由 AI 生成。英文手写字体为 Great Vibes，授权见 [SIL Open Font License](FONT-LICENSE.txt)。
