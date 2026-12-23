@@ -16,9 +16,19 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 #sound{top:max(14px,env(safe-area-inset-top))}
 #sound[aria-pressed=true] .mute{display:none}
 #again{bottom:max(14px,env(safe-area-inset-bottom))}
+
+[hidden]{display:none!important}
+#openGift{inset:0;width:100%;height:100%;border:0;border-radius:0;background:transparent;opacity:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#openGift span{position:absolute;top:var(--hint-y,77%);transform:translateY(-50%);display:flex;align-items:center;gap:15px;white-space:nowrap;color:#ffebee;font:500 clamp(16px,2.55vh,23px)/1.4 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.24em;text-shadow:0 1px 5px #230616,0 0 11px #ff9ebd;animation:breathe 2.5s ease-in-out infinite}
+#openGift span::before,#openGift span::after{content:"";width:43px;height:1px;background:linear-gradient(90deg,transparent,#ffd6df)}
+#openGift span::after{transform:rotate(180deg);margin-left:-.24em}
+#openGift:focus-visible span{outline:1px solid #ffc9dd;outline-offset:9px}
+@keyframes breathe{50%{opacity:.75;text-shadow:0 1px 6px #210314,0 0 17px #ff698c}}
+@media(prefers-reduced-motion:reduce){#openGift span{animation:none}}
 </style>
 <canvas aria-label="雪山与极光下，礼盒里升起一棵闪闪发光的圣诞树。点击夜空可以放烟花。"></canvas>
+<button id="openGift" type="button"><span>点此打开</span></button>
 <button id="sound" aria-label="音乐" title="音乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path class="mute" d="M3 3l18 18"/></svg></button>
-<button id="again" title="重播" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 0 5"/></svg></button>
-<script src="scene.js?v=2"></script>
+<button hidden id="again" title="重播" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 0 5"/></svg></button>
+<script src="scene.js?v=3"></script>
 </html>

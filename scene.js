@@ -15,6 +15,7 @@ function resize(){
   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
   unit=canvas.height/720; H=720; W=canvas.width/unit;
   scale=min(1,W/470);
+  canvas.parentElement.style.setProperty('--hint-y',((370+172*scale)/H*100)+'%');
 }
 resize();
 
@@ -440,13 +441,30 @@ sound.onclick=async()=>{
   }
   schedule();timer=setInterval(schedule,175);
 };
-let elapsed=0,last;
-new ResizeObserver(()=>{resize();render(elapsed);}).observe(canvas);
+const openGift=document.querySelector('#openGift'), again=document.querySelector('#again');
+let elapsed=0,last,animation;
+function redraw(){resize();render(elapsed);}
+new ResizeObserver(redraw).observe(canvas);
 function tick(now){
   if(last!==undefined)elapsed+=(now-last)/1000;
-  last=now;render(elapsed);requestAnimationFrame(tick);
+  last=now;render(elapsed);animation=requestAnimationFrame(tick);
 }
 document.addEventListener('visibilitychange',()=>{last=undefined;});
-document.querySelector('#again').onclick=()=>{elapsed=0;last=undefined;bursts.length=0;nextFire=6;side=1;};
-canvas.onclick=e=>fire((e.clientX/innerWidth-.5)*W,e.clientY/canvas.clientHeight*H,elapsed,min(105,W*.19));
-Promise.allSettled([bg.decode(),document.fonts.load('48px Wish')]).then(()=>requestAnimationFrame(tick));
+openGift.onclick=()=>{
+  if(openGift.hidden)return;
+  openGift.hidden=true;again.hidden=false;
+  animation=requestAnimationFrame(tick);
+};
+again.onclick=()=>{
+  cancelAnimationFrame(animation);
+  elapsed=0;last=undefined;bursts.length=0;nextFire=6;side=1;
+  again.hidden=true;openGift.hidden=false;
+  render(0);
+};
+canvas.onclick=e=>{
+  if(openGift.hidden)fire((e.clientX/innerWidth-.5)*W,e.clientY/canvas.clientHeight*H,elapsed,min(105,W*.19));
+};
+// Keep the first frame still, even if the background finishes loading after a click.
+render(0);
+bg.decode().then(()=>render(elapsed),()=>{});
+document.fonts.load('48px Wish').catch(()=>{});
